@@ -1,0 +1,40 @@
+<span class="kicker">1 · Justificación</span>
+<h1>¿Qué es Angular y para qué sirve?</h1>
+<p class="lead">
+  Angular es un framework de frontend mantenido por Google para hacer
+  aplicaciones web de una sola página (<em>Single Page Applications</em>, SPA).
+  En una web tradicional, cada clic carga un HTML nuevo entero. En una SPA la
+  aplicación se carga una vez y, a partir de ahí, Angular solo cambia la parte
+  de la pantalla que hace falta cambiar.
+</p>
+
+<h2>¿Para qué sirve?</h2>
+<p>Angular divide la aplicación en <strong>componentes</strong> (trozos de interfaz reutilizables), <strong>servicios</strong> (lógica y datos compartidos) y un <strong>router</strong> (la navegación entre vistas). Eso resuelve un problema que me he encontrado antes con JavaScript plano o con jQuery: en cuanto el proyecto crece, mezclar HTML, lógica y cambios directos en el DOM se vuelve un lío de mantener. Angular te obliga a separar cada componente en su <code>.html</code>, su <code>.css</code> y su <code>.ts</code>, y eso se agradece cuando la aplicación tiene muchas piezas.</p>
+
+<h2>¿Qué tipo de aplicaciones se hacen con él?</h2>
+<ul>
+  <li><strong>Paneles de administración y aplicaciones corporativas.</strong> Es donde más se usa: el tipado y la estructura fija ayudan cuando trabajan varias personas sobre el mismo código.</li>
+  <li><strong>Frontends que hablan con una API.</strong> El caso típico de una interfaz en Angular que pide datos por HTTP a un backend (Node, Spring, FastAPI...), la misma arquitectura cliente-servidor que hemos visto en la asignatura.</li>
+  <li><strong>Aplicaciones web progresivas (PWA).</strong> Angular trae soporte oficial para instalar la aplicación en el dispositivo y que funcione sin conexión.</li>
+  <li><strong>Apps móviles híbridas.</strong> Combinado con Ionic o NativeScript, el mismo código sirve para móvil o para escritorio.</li>
+</ul>
+
+<h2>¿Con qué lenguajes trabaja?</h2>
+<div class="grid-2">
+  <div class="card">
+    <h3 style="margin-top:0">TypeScript</h3>
+    <p>Angular está escrito en TypeScript, que es JavaScript con tipos. El código se traduce a JavaScript antes de llegar al navegador. Los tipos sirven para cazar errores antes de ejecutar nada: si pasas un número donde se espera un texto, el editor te lo marca al momento.</p>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">HTML y CSS</h3>
+    <p>Las plantillas son HTML con algunas extensiones: interpolación <code>{{ '{{' }} variable {{ '}}' }}</code>, bucles <code>&#64;for</code>, condicionales <code>&#64;if</code>, eventos como <code>(click)</code>... Los estilos son CSS normal, aunque por defecto cada componente los tiene encapsulados.</p>
+  </div>
+</div>
+
+<h2>¿Qué hace falta saber antes?</h2>
+<p>Con bases de HTML, CSS y JavaScript (variables, funciones, el DOM y los eventos) vas sobrado. TypeScript no hace falta dominarlo de antemano, porque es JavaScript con tipos añadidos y se coge viendo los ejemplos. Tampoco hace falta base de datos ni backend: todo lo que enseño aquí funciona solo con frontend.</p>
+
+<div class="page-nav">
+  <a routerLink="/" class="btn secondary">← Inicio</a>
+  <a routerLink="/instalacion" class="btn">Siguiente: Instalación →</a>
+</div>

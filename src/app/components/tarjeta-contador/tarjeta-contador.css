@@ -1,0 +1,27 @@
+.tarjeta {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.3rem;
+  min-width: 140px;
+  box-shadow: var(--shadow);
+}
+.etiqueta { font-weight: 600; margin: 0; font-size: 0.9rem; }
+.controles { display: flex; align-items: center; gap: 0.8rem; }
+.controles button {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--accent);
+  background: #fff;
+  color: var(--accent);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.controles button:hover { background: var(--accent-soft); }
+.valor { font-family: 'JetBrains Mono', monospace; font-size: 1.3rem; min-width: 2ch; text-align: center; }
+.paso { margin: 0; font-size: 0.75rem; color: var(--fg-soft); }

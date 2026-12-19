@@ -1,0 +1,19 @@
+<nav class="navbar">
+  <a routerLink="/" class="brand">🅰️ Tutorial de Angular</a>
+  <div class="links">
+    @for (s of secciones; track s.id) {
+      <a
+        [routerLink]="'/' + s.id"
+        routerLinkActive="active"
+        class="link"
+        [class.done]="progreso.estaVisitada(s.id)"
+      >
+        {{ s.titulo }}
+        @if (progreso.estaVisitada(s.id)) {
+          <span class="check">✓</span>
+        }
+      </a>
+    }
+  </div>
+  <div class="progress-pill">{{ progreso.contador() }}/{{ progreso.total }}</div>
+</nav>

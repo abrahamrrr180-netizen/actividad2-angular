@@ -1,0 +1,47 @@
+.navbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  padding: 0.9rem 1.5rem;
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.brand {
+  font-weight: 700;
+  color: var(--fg);
+  text-decoration: none;
+  margin-right: 0.8rem;
+  white-space: nowrap;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem;
+  flex: 1;
+}
+
+.link {
+  font-size: 0.88rem;
+  color: var(--fg-soft);
+  text-decoration: none;
+  padding: 0.35rem 0.6rem;
+  border-radius: 7px;
+}
+.link:hover { background: var(--bg-soft); }
+.link.active { color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+.check { color: #2e7d32; font-size: 0.8rem; margin-left: 0.15rem; }
+
+.progress-pill {
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: var(--bg-soft);
+  color: var(--fg-soft);
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+}

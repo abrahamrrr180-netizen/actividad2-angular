@@ -1,0 +1,26 @@
+<span class="kicker">6 · Conclusiones</span>
+<h1>Conclusiones</h1>
+
+<h2>Hasta dónde llega este tutorial</h2>
+<p>Empiezo desde cero, con la instalación de Node y del CLI, y llego a un nivel intermedio: componentes con estado (<em>signals</em>), comunicación entre padre e hijo con entradas y salidas, un servicio compartido por varios componentes, navegación con el router y despliegue en producción. Se quedan fuera los formularios reactivos, las peticiones HTTP a una API externa y la gestión de estado más compleja. Para una actividad centrada en el frontend, creo que ya es bastante.</p>
+
+<h2>Lo que he conseguido</h2>
+<ul>
+  <li>Explicar para qué sirve Angular y en qué se diferencia de JavaScript plano o jQuery.</li>
+  <li>Dejar una guía de instalación que se pueda repetir, con las versiones que he usado yo.</li>
+  <li>Hacer un "Hola Mundo" primero estático y luego con una variable.</li>
+  <li>Generar componentes y servicios con el CLI en lugar de crearlos a mano.</li>
+  <li>Entender qué hace cada fichero de un componente y cómo se comunican entre sí.</li>
+  <li>Usar esta misma web como demo: el contador del menú, la tarjeta interactiva y la navegación son ejemplos reales de <em>signals</em>, inyección de dependencias y routing.</li>
+</ul>
+
+<h2>Lo que más me ha costado</h2>
+<p>La sintaxis moderna (<code>input()</code> y <code>output()</code> como funciones, y <code>&#64;if</code> y <code>&#64;for</code> en lugar de directivas con asterisco) cambia bastante respecto a muchos tutoriales antiguos que he ido encontrando. He tenido que contrastar con la documentación oficial para no mezclar estilos viejos y nuevos en el mismo proyecto. También me ha costado encontrar el equilibrio entre explicar Angular en teoría y apoyarlo en el propio proyecto; al final me he quedado con la segunda opción.</p>
+
+<h2>Qué seguiría después</h2>
+<p>El paso siguiente sería conectar la aplicación con un backend por HTTP, siguiendo los talleres de MongoDB y FastAPI que vimos en clase. También encajarían los patrones de diseño del bloque 2 (programación orientada a componentes y MVC), porque la arquitectura de componentes de Angular se parece mucho.</p>
+
+<div class="page-nav">
+  <a routerLink="/funcionamiento" class="btn secondary">← Funcionamiento</a>
+  <a routerLink="/" class="btn">Volver al inicio</a>
+</div>

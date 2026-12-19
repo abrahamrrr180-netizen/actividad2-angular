@@ -1,0 +1,90 @@
+<span class="kicker">5 · Funcionamiento</span>
+<h1>Cómo funciona Angular por dentro</h1>
+<p class="lead">
+  Angular no toca páginas HTML sueltas como haría JavaScript plano. Trabaja con
+  <strong>componentes</strong>: piezas con su plantilla, su estilo y su lógica, que
+  se combinan para formar las páginas.
+</p>
+
+<h2>La unidad básica: el componente</h2>
+<p>Un componente son tres ficheros que viven juntos en una carpeta (a veces un cuarto, de tests):</p>
+<table>
+  <tr><th>Fichero</th><th>Qué contiene</th></tr>
+  <tr><td><code>nombre.ts</code></td><td>la clase: datos, estado y lógica</td></tr>
+  <tr><td><code>nombre.html</code></td><td>la plantilla, con la sintaxis de Angular</td></tr>
+  <tr><td><code>nombre.css</code></td><td>los estilos, encapsulados en ese componente</td></tr>
+  <tr><td><code>nombre.spec.ts</code></td><td>tests automáticos (no los trabajo en esta actividad)</td></tr>
+</table>
+<p>Una página suele ser un componente unido a una ruta, como las seis secciones de este tutorial. Un trozo que aparece en varias páginas es un componente sin ruta propia, como la tarjeta-contador de "Primeros pasos".</p>
+
+<h2>Anatomía de un componente</h2>
+<p>Uso el componente de esta misma página, <code>Funcionamiento</code>, de ejemplo:</p>
+<pre><code>&#64;Component(&#123;
+  selector: 'app-funcionamiento',
+  imports: [RouterLink],
+  templateUrl: './funcionamiento.html',
+  styleUrl: './funcionamiento.css',
+&#125;)
+export class Funcionamiento &#123;
+  constructor() &#123;
+    inject(Progreso).marcarVisitada('funcionamiento');
+  &#125;
+&#125;</code></pre>
+<ul>
+  <li><code>&#64;Component(...)</code> es un decorador. Le dice a Angular que la clase es un componente y dónde están su plantilla y su estilo.</li>
+  <li><code>selector</code> es el nombre de la etiqueta con la que otro componente lo usa (<code>&lt;app-funcionamiento&gt;</code>).</li>
+  <li><code>imports</code> lista lo que usa la plantilla. Es la forma moderna, con <em>standalone components</em>, y no necesito un <code>NgModule</code> que lo registre todo.</li>
+</ul>
+
+<h2>Editar cada fichero</h2>
+<ul>
+  <li><strong>La plantilla (<code>.html</code>)</strong> es HTML normal con algunos añadidos: interpolación (<code>{{ '{{' }} valor {{ '}}' }}</code>), eventos (<code>(click)="metodo()"</code>), enlace de propiedades (<code>[paso]="2"</code>) y control de flujo con <code>&#64;if</code> y <code>&#64;for</code>, que sustituyen a las antiguas <code>*ngIf</code> y <code>*ngFor</code>.</li>
+  <li><strong>La lógica (<code>.ts</code>)</strong> es una clase TypeScript normal. Lo que tiene que reflejarse en pantalla lo guardo en una <code>signal(...)</code>. Cuando cambia con <code>.set(...)</code> o <code>.update(...)</code>, Angular sabe qué parte de la plantilla repintar, sin tener que volver a procesar toda la página.</li>
+  <li><strong>Los estilos (<code>.css</code>)</strong> son CSS normal que, por defecto, solo afecta a su componente. Dos componentes con una clase llamada igual no se pisan.</li>
+</ul>
+
+<h2>Cómo se usa un componente desde otro</h2>
+<p>Un componente se usa por su <strong>selector</strong>, no por la ruta del fichero. Antes hay que importar la clase en el componente que lo necesite. Así uso la tarjeta-contador en "Primeros pasos":</p>
+<pre><code>// primeros-pasos.ts
+import &#123; TarjetaContador &#125; from '../tarjeta-contador/tarjeta-contador';
+
+&#64;Component(&#123;
+  selector: 'app-primeros-pasos',
+  imports: [RouterLink, TarjetaContador],
+  // ...
+&#125;)
+export class PrimerosPasos &#123; /* ... */ &#125;</code></pre>
+<pre><code>&lt;!-- primeros-pasos.html --&gt;
+&lt;app-tarjeta-contador
+  etiqueta="Prueba el contador"
+  [paso]="2"
+  (cambio)="onCambio($event)"
+/&gt;</code></pre>
+<p>Padre e hijo se comunican con dos mecanismos:</p>
+<ul>
+  <li><strong>Entradas (<code>input()</code>):</strong> el padre pasa datos hacia abajo con <code>[atributo]="valor"</code>. En la tarjeta, <code>etiqueta</code> y <code>paso</code> son entradas.</li>
+  <li><strong>Salidas (<code>output()</code>):</strong> el hijo avisa al padre con <code>(evento)="metodo($event)"</code>. La tarjeta emite <code>cambio</code> con el nuevo valor cada vez que pulsas + o −.</li>
+</ul>
+
+<h2>Navegación: el router</h2>
+<p>Las seis secciones no son seis páginas HTML distintas. Son seis componentes que el router intercambia dentro de un mismo hueco, <code>&lt;router-outlet&gt;</code>, que coloco una sola vez en <code>app.html</code>. Qué componente corresponde a cada URL lo decido en un único sitio, <code>app.routes.ts</code>:</p>
+<pre><code>export const routes: Routes = [
+  &#123; path: '', component: Inicio &#125;,
+  &#123; path: 'justificacion', component: Justificacion &#125;,
+  // ...
+];</code></pre>
+<p>Para enlazar dentro de la app hay que usar <code>routerLink</code> y no <code>&lt;a href&gt;</code>. Con <code>href</code> el navegador recarga toda la página. Así funcionan los botones "siguiente" de cada apartado.</p>
+
+<h2>Servicios: datos compartidos</h2>
+<p>El contador del menú (por ejemplo "3/6") y las marcas ✓ salen de un único servicio, <code>Progreso</code>, que comparten todos los componentes que lo necesitan. Así evito tener un estado distinto en cada página:</p>
+<pre><code>&#64;Service()
+export class Progreso &#123;
+  private visitadas = signal&lt;Set&lt;string&gt;&gt;(new Set());
+  marcarVisitada(id: string) &#123; /* ... */ &#125;
+&#125;</code></pre>
+<p><code>&#64;Service()</code> declara un servicio único para toda la aplicación. La forma de antes, <code>&#64;Injectable(&#123; providedIn: 'root' &#125;)</code>, sigue funcionando igual, y la he usado en otros proyectos; aquí me quedo con la nueva por probarla. Cualquier componente lo obtiene con <code>inject(Progreso)</code> sin tener que crearlo él mismo. Eso es la <strong>inyección de dependencias</strong>, y es una de las piezas centrales de Angular.</p>
+
+<div class="page-nav">
+  <a routerLink="/utilizacion" class="btn secondary">← Utilización</a>
+  <a routerLink="/conclusiones" class="btn">Siguiente: Conclusiones →</a>
+</div>

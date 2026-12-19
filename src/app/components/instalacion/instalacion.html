@@ -1,0 +1,54 @@
+<span class="kicker">2 · Instalación</span>
+<h1>Instalación de Angular</h1>
+
+<h2>¿Hace falta instalar algo?</h2>
+<p>Sí, en dos pasos. Primero necesitas <strong>Node.js</strong>, que trae <strong>npm</strong> (el gestor de paquetes). Después instalas Angular CLI, la herramienta de línea de comandos que crea, arranca y compila los proyectos. No hay instalador gráfico: todo se hace desde la terminal.</p>
+
+<h2>Pasos</h2>
+<ol>
+  <li>
+    <strong>Instalar Node.js.</strong> Lo descargas de
+    <a href="https://nodejs.org" target="_blank" rel="noopener">nodejs.org</a>
+    (en Windows, con el instalador oficial). Para comprobar que ha quedado bien:
+    <pre><code>node -v
+npm -v</code></pre>
+  </li>
+  <li>
+    <strong>Instalar Angular CLI</strong> de forma global:
+    <pre><code>npm install -g &#64;angular/cli</code></pre>
+    Con <code>ng version</code> compruebas si ha funcionado.
+  </li>
+  <li>
+    <strong>Crear el proyecto</strong> con el CLI (lo veo en detalle en "Primeros pasos"):
+    <pre><code>ng new nombre-del-proyecto</code></pre>
+  </li>
+</ol>
+
+<h2>Versiones</h2>
+<p>Cada versión de Angular soporta un rango concreto de versiones de Node, así que conviene mirar la tabla de compatibilidad de la documentación antes de instalar. Yo he montado este tutorial con:</p>
+<table>
+  <tr><th>Herramienta</th><th>Versión usada</th></tr>
+  <tr><td>Node.js</td><td>22.x (LTS)</td></tr>
+  <tr><td>npm</td><td>10.x</td></tr>
+  <tr><td>Angular CLI</td><td>22.x</td></tr>
+</table>
+
+<h2>Dónde crear el proyecto</h2>
+<p><code>ng new</code> crea una carpeta con el nombre del proyecto dentro del directorio en el que estés. Lanza el comando desde la carpeta correcta, porque si no acabas con una carpeta dentro de otra sin querer. Si vas a usar GitHub, lo más cómodo es clonar primero el repositorio vacío y ejecutar <code>ng new</code> ahí dentro.</p>
+
+<h2>Variables de entorno</h2>
+<p>Con <code>ng serve</code> no tienes que configurar nada. El servidor de desarrollo abre la aplicación en <code>http://localhost:4200</code>. Si más adelante la app necesita llamar a una API en otra URL, esos valores van en los ficheros de entorno de Angular (<code>src/environments/</code>), no en variables del sistema.</p>
+
+<h2>¿Hace falta base de datos?</h2>
+<p>No. Angular es solo frontend: corre en el navegador y no trae base de datos. Si la aplicación necesita guardar datos de forma permanente, lo normal es pedírselos a un backend por HTTP (en clase mencionamos MongoDB y FastAPI para los próximos talleres). Aquí no me hace falta nada de eso: lo que guardo en la demo va a <code>localStorage</code>, el almacenamiento del propio navegador.</p>
+
+<h2>Otros detalles</h2>
+<ul>
+  <li>Un editor con buen soporte de TypeScript, como Visual Studio Code, te ahorra bastante tiempo.</li>
+  <li><code>ng new</code> te pregunta el formato de los estilos (CSS, SASS...). Para este tutorial he usado CSS normal.</li>
+</ul>
+
+<div class="page-nav">
+  <a routerLink="/justificacion" class="btn secondary">← Justificación</a>
+  <a routerLink="/primeros-pasos" class="btn">Siguiente: Primeros pasos →</a>
+</div>

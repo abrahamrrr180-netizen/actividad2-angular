@@ -1,0 +1,44 @@
+<span class="kicker">3 · Primeros pasos</span>
+<h1>El "Hola Mundo" en Angular</h1>
+<p class="lead">
+  Con Node y el CLI ya instalados, estos son los pasos mínimos para ver un
+  "Hola Mundo" en el navegador.
+</p>
+
+<h2>1. Crear el proyecto</h2>
+<pre><code>ng new mi-primera-app --routing --style=css</code></pre>
+<p>El CLI te pregunta por los estilos y por el routing. Para una primera prueba, las opciones por defecto valen.</p>
+
+<h2>2. Arrancar el servidor de desarrollo</h2>
+<pre><code>cd mi-primera-app
+npm start</code></pre>
+<p><code>npm start</code> lanza <code>ng serve</code>: compila la aplicación y la deja en <code>http://localhost:4200</code>. Cada vez que guardas un fichero, el navegador se recarga solo.</p>
+
+<h2>3. El "Hola Mundo"</h2>
+<p>Un proyecto recién creado muestra la página de bienvenida de Angular. Para poner un Hola Mundo propio, sustituyo el contenido de <code>src/app/app.html</code> por:</p>
+<pre><code>&lt;h1&gt;Hola Mundo&lt;/h1&gt;</code></pre>
+<p>Ese HTML pertenece al componente raíz, <code>App</code> (en <code>src/app/app.ts</code>), que es el primero que se pinta.</p>
+
+<h2>4. Un "Hola Mundo" con una variable</h2>
+<p>Mostrar texto fijo no tiene mucho interés. Lo siguiente es mostrar un valor que vive en el componente. En <code>app.ts</code>:</p>
+<pre><code>export class App &#123;
+  nombre = 'Abraham';
+&#125;</code></pre>
+<p>Y en <code>app.html</code>, con interpolación (las dobles llaves):</p>
+<pre><code>&lt;h1&gt;Hola, {{ '{{' }} nombre {{ '}}' }}!&lt;/h1&gt;</code></pre>
+<p>Angular sustituye <code>{{ '{{' }} nombre {{ '}}' }}</code> por el valor de la propiedad, y lo actualiza solo si cambia.</p>
+
+<h2>Demo: un componente con estado</h2>
+<p>En esta página he metido un componente propio, <code>&lt;app-tarjeta-contador&gt;</code>. Me sirve para enseñar algo más que texto estático: tiene estado, emite eventos y se comunica con la página que lo contiene. Lo explico en detalle en "Funcionamiento".</p>
+
+<div class="card">
+  <app-tarjeta-contador etiqueta="Prueba el contador" [paso]="2" (cambio)="onCambio($event)" />
+  @if (ultimoValor() !== null) {
+    <p class="aviso">↳ La página ha recibido el valor <strong>{{ ultimoValor() }}</strong> a través del evento <code>(cambio)</code>.</p>
+  }
+</div>
+
+<div class="page-nav">
+  <a routerLink="/instalacion" class="btn secondary">← Instalación</a>
+  <a routerLink="/utilizacion" class="btn">Siguiente: Utilización →</a>
+</div>

@@ -1,0 +1,30 @@
+<span class="kicker">Actividad 2 · Desarrollo de Aplicaciones en Red</span>
+<h1>Tutorial de Angular</h1>
+<p class="lead">
+  Esta web es, a la vez, el tutorial y la aplicación que lo demuestra.
+  Lo que explico en cada apartado lo puedes ver funcionando en la propia página.
+</p>
+
+<div class="card">
+  <h3 style="margin-top:0">Cómo lo he organizado</h3>
+  <p>Son seis apartados. Puedes leerlos en orden con los botones de abajo o saltar directamente a cualquiera desde el menú de arriba.</p>
+  <ol>
+    <li><a routerLink="/justificacion">Justificación del framework</a></li>
+    <li><a routerLink="/instalacion">Instalación</a></li>
+    <li><a routerLink="/primeros-pasos">Primeros pasos (Hola Mundo)</a></li>
+    <li><a routerLink="/utilizacion">Utilización del framework</a></li>
+    <li><a routerLink="/funcionamiento">Funcionamiento del framework</a></li>
+    <li><a routerLink="/conclusiones">Conclusiones</a></li>
+  </ol>
+</div>
+
+<div class="card callout">
+  <h3 style="margin-top:0">Por qué he hecho que esta web sea también la demo</h3>
+  <p>El contador de arriba a la derecha ("{{ progreso.contador() }}/{{ progreso.total }}") y las marcas ✓ del menú se actualizan solos. Cada página que visitas queda registrada mediante un servicio de Angular (<code>Progreso</code>) que guarda el estado en <code>localStorage</code>. Lo he montado así para juntar en un mismo sitio componentes, rutas, <em>signals</em> e inyección de dependencias, que son justo los conceptos que explico en "Funcionamiento".</p>
+  <button type="button" class="btn secondary" (click)="reiniciar()">Reiniciar progreso</button>
+</div>
+
+<div class="page-nav">
+  <span></span>
+  <a routerLink="/justificacion" class="btn">Empezar con la justificación →</a>
+</div>

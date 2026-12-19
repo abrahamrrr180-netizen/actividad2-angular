@@ -1,0 +1,61 @@
+<span class="kicker">4 · Utilización</span>
+<h1>Cómo construir una aplicación</h1>
+
+<h2>Generar piezas con el CLI</h2>
+<p><code>ng new</code> ya te deja una aplicación funcionando. A partir de ahí, lo normal es generar las piezas nuevas con el CLI en lugar de crear los ficheros a mano:</p>
+<pre><code># un componente nuevo (por ejemplo, una tarjeta reutilizable)
+ng generate component components/tarjeta
+# forma abreviada
+ng g c components/tarjeta
+
+# un servicio nuevo (lógica o datos compartidos)
+ng generate service services/progreso
+ng g s services/progreso
+
+# una página nueva: crea el componente y añade la ruta en app.routes.ts
+ng g c components/inicio</code></pre>
+<p>Cada <code>ng generate component</code> crea una carpeta con sus ficheros y los registra. No hace falta enlazarlos a mano.</p>
+
+<h2>Un ejemplo real: esta misma web</h2>
+<p>Este tutorial es la aplicación del ejemplo. Así he montado la estructura de carpetas:</p>
+<pre><code>src/app/
+  app.ts                  componente raíz
+  app.routes.ts           tabla de rutas
+  components/
+    navbar/               menú superior, siempre visible
+    inicio/                            → ruta "/"
+    justificacion/                     → ruta "/justificacion"
+    instalacion/                       → ruta "/instalacion"
+    primeros-pasos/                    → ruta "/primeros-pasos"
+    utilizacion/                       → ruta "/utilizacion" (esta página)
+    funcionamiento/                    → ruta "/funcionamiento"
+    conclusiones/                      → ruta "/conclusiones"
+    tarjeta-contador/       componente reutilizable, sin ruta propia
+  services/
+    progreso.ts             guarda qué páginas se han visitado</code></pre>
+
+<h2>Ver el resultado</h2>
+<p>Hay dos formas de ver la aplicación, según lo que estés haciendo:</p>
+<div class="grid-2">
+  <div class="card">
+    <h3 style="margin-top:0">Desarrollo</h3>
+    <pre><code>npm start</code></pre>
+    <p>Arranca un servidor local en <code>http://localhost:4200</code>. Cada cambio se compila y se refresca solo en un par de segundos.</p>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">Producción</h3>
+    <pre><code>ng build</code></pre>
+    <p>Genera la versión optimizada (HTML, CSS y JS minificados) en <code>dist/</code>. Esa carpeta la puedes subir a cualquier hosting estático: GitHub Pages, Vercel, Render...</p>
+  </div>
+</div>
+
+<h2>Publicar en GitHub Pages</h2>
+<p>En GitHub Pages la web no está en la raíz del dominio, sino en una subruta (<code>usuario.github.io/repositorio/</code>). Por eso hay que indicarle la ruta base al desplegar:</p>
+<pre><code>ng add angular-cli-ghpages
+ng deploy --base-href=/nombre-del-repositorio/</code></pre>
+<p><code>ng add</code> instala el paquete en el proyecto y añade su configuración al <code>angular.json</code>. Sin ese paso, <code>ng deploy</code> no funciona. El comando compila la app y la sube a una rama <code>gh-pages</code> aparte. Esa rama no hay que tocarla: yo trabajo siempre en <code>main</code> y vuelvo a ejecutar <code>ng deploy</code> cada vez que quiero actualizar la web publicada.</p>
+
+<div class="page-nav">
+  <a routerLink="/primeros-pasos" class="btn secondary">← Primeros pasos</a>
+  <a routerLink="/funcionamiento" class="btn">Siguiente: Funcionamiento →</a>
+</div>
